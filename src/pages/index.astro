@@ -1,6 +1,12 @@
 ---
 const pages = [
   {
+    href: '/intuition_program_1',
+    title: 'Cosmic wow experience',
+    desc: 'Immersive dark theme with starfield, 3D tilt cards, count-up stats, an intuition mini-game and confetti.',
+    badge: 'v1',
+  },
+  {
     href: '/intuition_program_0',
     title: 'Funky FOMO version',
     desc: 'Loud, sticker-style landing page with urgency cues for urban Bangalore moms.',
@@ -14,13 +20,13 @@ const pages = [
   },
   {
     href: '/flyer-funky',
-    title: 'Funky WhatsApp flyer',
-    desc: '1080×1350 export-ready flyer for WhatsApp sharing.',
+    title: 'Funky shareable flyer',
+    desc: '1080×1350 export-ready flyer for social sharing.',
     badge: 'flyer',
   },
   {
     href: '/flyer-warm',
-    title: 'Warm WhatsApp flyer',
+    title: 'Warm shareable flyer',
     desc: '1080×1350 export-ready flyer for parent groups.',
     badge: 'flyer',
   },
@@ -53,7 +59,7 @@ const pages = [
 <body>
   <div class="wrap">
     <h1>Intuition Process · Bangalore</h1>
-    <p class="lead">Landing pages and WhatsApp flyers for The Art of Living Intuition Process.</p>
+    <p class="lead">Landing pages and shareable flyers for The Art of Living Intuition Process.</p>
     <div class="grid">
       {pages.map((page) => (
         <a class="card" href={page.href}>

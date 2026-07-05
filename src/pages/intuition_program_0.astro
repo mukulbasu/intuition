@@ -184,19 +184,45 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
 
   /* ---------- Wall of fame ---------- */
   .fame{background:#fff}
-  .fame-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-  .fcard{position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;aspect-ratio:3/4;box-shadow:var(--shadow-sm);transition:transform .15s ease}
-  .fcard:hover{transform:scale(1.04) rotate(-1deg)}
-  .fcard:nth-child(odd){transform:rotate(-1.2deg)}
-  .fcard:nth-child(even){transform:rotate(1.2deg)}
-  .fcard img{width:100%;height:100%;object-fit:cover}
-  .fcard .cap{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(20,5,40,.9));color:#fff;padding:30px 12px 12px}
-  .fcard .cap b{display:block;font-size:.9rem}
-  .fcard .cap small{opacity:.9;font-size:.74rem;font-weight:600}
-  @media(max-width:900px){.fame-grid{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:560px){.fame-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px}.fcard{flex:0 0 60%;scroll-snap-align:start}}
+  .spot{display:grid;grid-template-columns:340px 1fr;border:4px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;box-shadow:8px 8px 0 var(--lime);margin-bottom:28px}
+  .spot.alt{grid-template-columns:1fr 340px;box-shadow:8px 8px 0 var(--sky)}
+  .spot-photo{position:relative;min-height:340px}
+  .spot-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .spot-medal{position:absolute;top:14px;left:14px;background:var(--lime);border:3px solid var(--ink);border-radius:100px;padding:8px 16px;font-weight:900;font-size:.85rem;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+  .spot-body{padding:30px 32px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+  .spot-badges{display:flex;flex-wrap:wrap;gap:8px}
+  .spot-badges span{border:3px solid var(--ink);border-radius:100px;background:var(--pink-soft);padding:6px 14px;font-weight:800;font-size:.8rem;box-shadow:2px 2px 0 var(--ink)}
+  .spot.alt .spot-badges span{background:#e8f7ff}
+  .spot-body blockquote{font-size:clamp(1.2rem,2.4vw,1.65rem);font-weight:800;line-height:1.2}
+  .spot-body blockquote .hand{color:var(--pink);font-size:1.15em}
+  .spot-name{font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:.9rem}
+  .spot-name small{text-transform:none;letter-spacing:0;color:#4a3a63;font-weight:700}
+  .spot-note{color:#4a3a63;font-weight:600;font-size:.95rem}
+  .proof-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .proof-link{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:100px;background:var(--lime);padding:7px 15px;font-weight:800;font-size:.78rem;box-shadow:2px 2px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+  .proof-link:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+  @media(max-width:820px){
+    .spot,.spot.alt{grid-template-columns:1fr}
+    .spot-photo{min-height:300px}
+    .spot.alt .spot-photo{order:-1}
+    .spot-body{padding:24px 22px}
+  }
+  .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .story{border:4px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);transition:transform .15s ease}
+  .story:hover{transform:translateY(-5px) rotate(-.6deg)}
+  .story img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:4px solid var(--ink)}
+  .story .txt{padding:18px 20px}
+  .story .tagline{display:inline-block;background:var(--lime);border:2.5px solid var(--ink);border-radius:100px;padding:4px 12px;font-size:.72rem;font-weight:900;text-transform:uppercase;margin-bottom:10px;box-shadow:2px 2px 0 var(--ink)}
+  .story:nth-child(2) .tagline{background:var(--pink-soft)}
+  .story:nth-child(3) .tagline{background:var(--sky)}
+  .story .txt b{display:block;font-size:1.05rem;font-weight:900}
+  .story .txt p{color:#4a3a63;font-weight:600;font-size:.9rem;margin-top:6px}
+  @media(max-width:840px){.story-grid{grid-template-columns:1fr}}
+  .fest-strip{margin-top:28px;background:var(--purple);color:#fff;border:4px solid var(--ink);border-radius:20px;box-shadow:var(--shadow-sm);padding:18px 24px;font-weight:800;font-size:1.05rem;text-align:center}
+  .fest-strip em{color:var(--lime);font-style:normal}
 
-  .mom-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .reviews{background:#fff;border-block:3px solid var(--ink)}
+  .mom-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .mq{border:3px solid var(--ink);border-radius:20px;padding:22px;box-shadow:var(--shadow-sm);position:relative;background:var(--pink-soft)}
   .mq:nth-child(2){background:#e8f7ff;transform:rotate(1deg)}
   .mq:nth-child(3){background:#f2fbd7;transform:rotate(-1deg)}
@@ -266,17 +292,6 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
   footer a:hover{color:#fff}
   .foot-links{display:flex;gap:20px;flex-wrap:wrap}
 
-  /* ---------- FOMO toast ---------- */
-  .toast{
-    position:fixed;left:18px;bottom:96px;z-index:80;max-width:320px;
-    background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--shadow-sm);
-    padding:12px 16px;font-size:.86rem;font-weight:700;display:flex;gap:10px;align-items:center;
-    transform:translateX(-130%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);
-  }
-  .toast.show{transform:translateX(0)}
-  .toast .dot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:var(--wa);animation:pulse 1.4s infinite}
-  @media(max-width:640px){.toast{bottom:84px;left:12px;max-width:78%}}
-
   /* ---------- Sticky CTA ---------- */
   .sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:75;display:flex;gap:10px;padding:10px 14px;background:#fff;border-top:3px solid var(--ink)}
   .sticky-cta .btn{flex:1;padding:14px;font-size:.9rem}
@@ -291,7 +306,7 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
-    .ticker-track,.plan .seats,.toast .dot{animation:none}
+    .ticker-track,.plan .seats{animation:none}
   }
 </style>
 </head>
@@ -303,7 +318,7 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
 <header>
   <div class="wrap nav">
     <a href="#top" aria-label="The Art of Living"><img class="logo" src="/assets/logo.svg" alt="The Art of Living" /></a>
-    <a class="btn btn-pink" href="#enroll" style="padding:12px 20px;font-size:.85rem">Grab a Seat →</a>
+    <a class="btn btn-pink" href="#enroll" style="padding:12px 20px;font-size:.85rem">Sign Up!</a>
   </div>
 </header>
 
@@ -311,19 +326,11 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="sticker" style="background:var(--lime)">📍 Bangalore · Indiranagar · Koramangala · Whitefield · JP Nagar</span>
       <h1>Other kids are learning to <span class="hl">focus</span>. Is yours still <span class="hl hl-pink">doomscrolling?</span></h1>
       <p class="lead">The Art of Living <b>Intuition Process</b> — the program Bangalore moms are quietly signing their kids up for. Focus, calm &amp; confidence for ages 5–18. In just 3 weekends.</p>
       <div class="hero-cta">
-        <a class="btn btn-wa" href="https://wa.me/918067612339?text=Hi%2C%20I%20want%20a%20seat%20in%20the%20next%20Intuition%20Process%20batch%20in%20Bangalore!" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.599 5.317l-.999 3.648 3.9-1.023z"/></svg>
-          WhatsApp Us Now
-        </a>
+        <a class="btn btn-pink" href="#enroll">Sign Up!</a>
         <a class="btn btn-white" href="#enroll">See Batches</a>
-      </div>
-      <div class="hero-scarcity">
-        <div class="row"><span class="left" id="seatsText">Only 7 seats left</span><span>this batch</span></div>
-        <div class="bar"><i id="seatsBar"></i></div>
       </div>
     </div>
     <div class="hero-media">
@@ -383,6 +390,128 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
   </div>
 </section>
 
+<!-- WALL OF FAME -->
+<section class="fame" id="stories">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sticker" style="background:var(--pink);color:#fff">wall of fame</span>
+      <h2>These kids did it. <span class="underline-pink">Yours is next.</span></h2>
+      <p>Real graduates with achievements you can look up. Not stock photos.</p>
+    </div>
+
+    <!-- SPOTLIGHT: Divyakriti -->
+    <div class="spot">
+      <div class="spot-photo">
+        <img src="/assets/t-divyakriti.jpg" alt="Divyakriti Singh, Asian Games gold medalist equestrian" />
+        <span class="spot-medal">🥇 Asian Games Gold</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-badges">
+          <span>🏆 Arjuna Award 2023</span>
+          <span>🌏 Asia's #1 in horse riding</span>
+          <span>🐎 Team Gold, Asian Games 2022</span>
+        </div>
+        <blockquote>In horse riding, your only teammate <span class="hand">can't speak.</span> Intuition is how she listens.</blockquote>
+        <p class="spot-name">Divyakriti Singh <small>· Horse rider · Intuition Process practitioner</small></p>
+        <p class="spot-note">The first Indian woman horse rider to win the Arjuna Award, Divyakriti is featured by The Art of Living for how intuition helps her sense what her horses need — the bond behind India's historic gold.</p>
+        <div class="proof-links">
+          <a class="proof-link" href="https://www.youtube.com/watch?v=iYP_vFEdt8c" target="_blank" rel="noopener">▶ Watch her story</a>
+          <a class="proof-link" href="https://en.wikipedia.org/wiki/Divyakriti_Singh" target="_blank" rel="noopener">📰 Wikipedia</a>
+          <a class="proof-link" href="https://www.espn.co.uk/espn/story/_/id/38519270/asian-games-gold-medallist-divyakriti-singh-equestrian-my-horse-really-fought-like-held-my-hand-said-do-this" target="_blank" rel="noopener">📰 ESPN interview</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPOTLIGHT: Aditi (Bangalore angle) -->
+    <div class="spot alt">
+      <div class="spot-body">
+        <div class="spot-badges">
+          <span>🏏 Karnataka Women All-rounder</span>
+          <span>🏏 Played for Bengaluru Blasters</span>
+        </div>
+        <blockquote>"Zen mode <span class="hand">through Intuition Process.</span>"</blockquote>
+        <p class="spot-name">Aditi Rajesh <small>· Cricketer · Intuition Process graduate</small></p>
+        <p class="spot-note">A professional cricketer from Karnataka — Aditi credits the program with the calm, switched-on state she takes onto the field.</p>
+        <div class="proof-links">
+          <a class="proof-link" href="https://www.youtube.com/watch?v=XPr-4P5y8xk" target="_blank" rel="noopener">▶ Watch her say it</a>
+          <a class="proof-link" href="https://cricketarchive.com/Archive/Players/1972/1972607/1972607.html" target="_blank" rel="noopener">📰 Cricket record</a>
+        </div>
+      </div>
+      <div class="spot-photo">
+        <img src="/assets/t-aditi.jpg" alt="Aditi Rajesh, Karnataka women's cricketer" />
+      </div>
+    </div>
+
+    <!-- MORE GRADUATES -->
+    <div class="story-grid">
+      <div class="story">
+        <img src="/assets/t-pranav.jpg" alt="Pranav Kalra, Intuition Process graduate" />
+        <div class="txt">
+          <span class="tagline">📈 Academics</span>
+          <b>Pranav Kalra</b>
+          <p>"Improved my SAT score after doing this." The calm-under-pressure skills carried straight into competitive exams.</p>
+          <div class="proof-links"><a class="proof-link" href="https://www.youtube.com/watch?v=uldKkR20Brg" target="_blank" rel="noopener">▶ Watch him say it</a></div>
+        </div>
+      </div>
+      <div class="story">
+        <img src="/assets/t-param.jpg" alt="Param Prabhani, Intuition Process graduate" />
+        <div class="txt">
+          <span class="tagline">🧘 Focus &amp; calm</span>
+          <b>Param Prabhani</b>
+          <p>Param, who has attention deficit and autism, found focus and calm through the program — his story features in Art of Living's special-needs work.</p>
+          <div class="proof-links"><a class="proof-link" href="https://www.youtube.com/watch?v=w09Hek-P1FU" target="_blank" rel="noopener">▶ Watch his experience</a></div>
+        </div>
+      </div>
+      <div class="story">
+        <img src="/assets/t-swasthik.jpg" alt="Swasthik, Intuition Process graduate" />
+        <div class="txt">
+          <span class="tagline">⚡ Memory</span>
+          <b>Swasthik</b>
+          <p>"Swasthik remembers at the speed of light." Parents noticed his recall speed transform after the daily practice.</p>
+          <div class="proof-links"><a class="proof-link" href="https://www.youtube.com/watch?v=9uoU_Ks4QZk" target="_blank" rel="noopener">▶ Watch his story</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fest-strip">📍 This is already big in your city — <em>7,000+ children</em> gathered for the Intuition Fest at the Art of Living International Center, Bengaluru.</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sticker" style="background:#fff">receipts 🧾 — actual research</span>
+      <h2>The numbers don't lie</h2>
+      <p>Findings from research studies on children who completed the Intuition Process.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><b>22%</b><small>boost in teen accuracy</small></div>
+      <div class="stat"><b>29%</b><small>rise in mental well-being</small></div>
+      <div class="stat"><b>69%</b><small>drop in emotional issues</small></div>
+      <div class="stat"><b>67%</b><small>drop in hyperactivity</small></div>
+      <div class="stat"><b>50%</b><small>fewer peer problems</small></div>
+      <div class="stat"><b>78%</b><small>fewer conduct problems</small></div>
+    </div>
+    <div style="text-align:center;margin-top:38px">
+      <a class="btn btn-pink" href="#enroll">I Want This For My Child</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder">
+  <div class="wrap founder-grid">
+    <div class="frame"><img src="/assets/gurudev.jpg" alt="Gurudev Sri Sri Ravi Shankar" /></div>
+    <div>
+      <span class="sticker" style="background:var(--pink-soft)">designed by the founder</span>
+      <blockquote style="margin-top:16px">"Intuition means having <span class="hand">the right thought</span> at <span class="hand">the right moment.</span>"</blockquote>
+      <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:8px">Gurudev Sri Sri Ravi Shankar</h3>
+      <p style="color:#4a3a63;font-weight:600">Global humanitarian and founder of The Art of Living (est. 1981). The Intuition Process is his program to help children take charge of their own minds — trusted by families in 180+ countries.</p>
+    </div>
+  </div>
+</section>
+
 <!-- INSIDE -->
 <section class="inside">
   <div class="wrap">
@@ -411,41 +540,12 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats">
+<!-- PARENT REVIEWS -->
+<section class="reviews">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sticker" style="background:#fff">receipts 🧾 — actual research</span>
-      <h2>The numbers don't lie</h2>
-      <p>Findings from research studies on children who completed the Intuition Process.</p>
-    </div>
-    <div class="stat-grid">
-      <div class="stat"><b>22%</b><small>boost in teen accuracy</small></div>
-      <div class="stat"><b>29%</b><small>rise in mental well-being</small></div>
-      <div class="stat"><b>69%</b><small>drop in emotional issues</small></div>
-      <div class="stat"><b>67%</b><small>drop in hyperactivity</small></div>
-      <div class="stat"><b>50%</b><small>fewer peer problems</small></div>
-      <div class="stat"><b>78%</b><small>fewer conduct problems</small></div>
-    </div>
-    <div style="text-align:center;margin-top:38px">
-      <a class="btn btn-pink" href="#enroll">I Want This For My Child</a>
-    </div>
-  </div>
-</section>
-
-<!-- WALL OF FAME -->
-<section class="fame" id="stories">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sticker" style="background:var(--pink);color:#fff">wall of fame</span>
-      <h2>These kids did it. <span class="underline-pink">Yours is next.</span></h2>
-    </div>
-    <div class="fame-grid">
-      <div class="fcard"><img src="/assets/t-divyakriti.jpg" alt="Divyakriti Singh Rathore"><div class="cap"><b>Divyakriti</b><small>Asian Games Gold Medalist 🥇</small></div></div>
-      <div class="fcard"><img src="/assets/t-pranav.jpg" alt="Pranav Kalra"><div class="cap"><b>Pranav</b><small>Boosted his SAT score 📈</small></div></div>
-      <div class="fcard"><img src="/assets/t-aditi.jpg" alt="Aditi Rajesh"><div class="cap"><b>Aditi</b><small>Woman Cricketer 🏏</small></div></div>
-      <div class="fcard"><img src="/assets/t-param.jpg" alt="Param Prabhani"><div class="cap"><b>Param</b><small>Found his focus &amp; calm 🧘</small></div></div>
-      <div class="fcard"><img src="/assets/t-swasthik.jpg" alt="Swasthik"><div class="cap"><b>Swasthik</b><small>Memory at lightning speed ⚡</small></div></div>
+      <span class="sticker" style="background:var(--pink-soft)">straight from the parents</span>
+      <h2>What moms &amp; dads <span class="underline-pink">actually say</span></h2>
     </div>
     <div class="mom-quotes">
       <div class="mq"><div class="stars">⭐⭐⭐⭐⭐</div><p>"Naman has become far more confident. His focus and grasping ability improved remarkably."</p><div class="who">— Naman's Parents</div></div>
@@ -467,7 +567,6 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
       <div class="plan">
         <div class="head">
           <div><h3>Juniors</h3><small>Age 5–8 · 10-day program</small></div>
-          <span class="seats">7 seats left</span>
         </div>
         <table>
           <tr><td>Week 1: Fri–Sun</td><td>In-person · 2 hrs/day</td></tr>
@@ -475,12 +574,11 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
           <tr><td>Week 2: Sun</td><td>In-person · 2 hours</td></tr>
           <tr><td>Parents join</td><td>Last 2 hrs of Week 1 &amp; last hour of Week 2</td></tr>
         </table>
-        <div class="foot"><a class="btn btn-pink" style="width:100%" href="https://wa.me/918067612339?text=Hi!%20I%20want%20a%20seat%20in%20the%20Juniors%20(5-8)%20Intuition%20batch%20in%20Bangalore" target="_blank" rel="noopener">Grab a Juniors Seat</a></div>
+        <div class="foot"><a class="btn btn-pink" style="width:100%" href="tel:08067612339">Sign Up! — Juniors</a></div>
       </div>
       <div class="plan">
         <div class="head">
           <div><h3>Kids &amp; Teens</h3><small>Age 8–18 · 17-day program</small></div>
-          <span class="seats">5 seats left</span>
         </div>
         <table>
           <tr><td>Week 1: Fri–Sun</td><td>In-person · 2 hrs/day</td></tr>
@@ -489,21 +587,8 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
           <tr><td>Week 2: Mon–Sat</td><td>Online (Zoom) · 30 mins/day</td></tr>
           <tr><td>Week 3: Sun</td><td>In-person · 2 hrs/day</td></tr>
         </table>
-        <div class="foot"><a class="btn btn-pink" style="width:100%" href="https://wa.me/918067612339?text=Hi!%20I%20want%20a%20seat%20in%20the%20Kids%2FTeens%20(8-18)%20Intuition%20batch%20in%20Bangalore" target="_blank" rel="noopener">Grab a Kids/Teens Seat</a></div>
+        <div class="foot"><a class="btn btn-pink" style="width:100%" href="tel:08067612339">Sign Up! — Kids &amp; Teens</a></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOUNDER -->
-<section class="founder">
-  <div class="wrap founder-grid">
-    <div class="frame"><img src="/assets/gurudev.jpg" alt="Gurudev Sri Sri Ravi Shankar" /></div>
-    <div>
-      <span class="sticker" style="background:var(--pink-soft)">designed by the founder</span>
-      <blockquote style="margin-top:16px">"Intuition means having <span class="hand">the right thought</span> at <span class="hand">the right moment.</span>"</blockquote>
-      <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:8px">Gurudev Sri Sri Ravi Shankar</h3>
-      <p style="color:#4a3a63;font-weight:600">Global humanitarian and founder of The Art of Living (est. 1981). The Intuition Process is his program to help children take charge of their own minds — trusted by families in 180+ countries.</p>
     </div>
   </div>
 </section>
@@ -520,9 +605,9 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
       <div class="faq-item"><button class="faq-q">Can intuition actually be taught?<span class="flip">+</span></button><div class="faq-a"><div>Every child already has it — their minds are fresh and open. The program methodically nurtures this natural ability through daily practice, and children consistently show improvement.</div></div></div>
       <div class="faq-item"><button class="faq-q">We're crazy busy. How much time is this?<span class="flip">+</span></button><div class="faq-a"><div>In-person sessions are on weekends (Fri–Sun). Weekday practice is just 15–30 minutes a day, guided online. Built for school schedules and working parents.</div></div></div>
       <div class="faq-item"><button class="faq-q">Will it help with exams and focus?<span class="flip">+</span></button><div class="faq-a"><div>That's the #1 reported benefit — better attention span, calm under pressure, sharper decisions. Research shows a 22% boost in accuracy and 29% rise in mental well-being.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Which batch is right for my child?<span class="flip">+</span></button><div class="faq-a"><div><b>Juniors:</b> 5–8 years (10 days). <b>Kids:</b> 8–13 and <b>Teens:</b> 13–18 (17 days). We'll match you on the free intro call.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Which batch is right for my child?<span class="flip">+</span></button><div class="faq-a"><div><b>Juniors:</b> 5–8 years (10 days). <b>Kids:</b> 8–13 and <b>Teens:</b> 13–18 (17 days). Call us at <a href="tel:08067612339">080-6761-2339</a> and we'll help you choose.</div></div></div>
       <div class="faq-item"><button class="faq-q">Do I have to attend too?<span class="flip">+</span></button><div class="faq-a"><div>Just the final sessions — so you know exactly what your child learned and how to keep the 20-minute practice going at home.</div></div></div>
-      <div class="faq-item"><button class="faq-q">What about the fees?<span class="flip">+</span></button><div class="faq-a"><div>Fees vary by batch and age group. Ping us on WhatsApp — we'll share the current fee, dates and your nearest centre. No pressure, no spam.</div></div></div>
+      <div class="faq-item"><button class="faq-q">What about the fees?<span class="flip">+</span></button><div class="faq-a"><div>Fees vary by batch and age group. Call <a href="tel:08067612339">080-6761-2339</a> and we'll share the current fee, dates and your nearest centre.</div></div></div>
     </div>
   </div>
 </section>
@@ -533,20 +618,19 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
     <div>
       <span class="sticker" style="background:#fff">last call, mumma 📣</span>
       <h2 style="margin-top:16px">The batch fills up. The scroll continues. <br/>Which one wins?</h2>
-      <p class="subtle">While you're thinking about it, another mom just booked her free call.</p>
+      <p class="subtle">Ready to give your child a calmer, more focused mind? Choose a batch below or call us to register.</p>
       <ul>
-        <li><span class="ok">✔</span> Free intro call with a Bangalore-based teacher</li>
         <li><span class="ok">✔</span> Weekend batches near you — no cross-city commutes</li>
-        <li><span class="ok">✔</span> Safe, fun, and kids genuinely love it</li>
+        <li><span class="ok">✔</span> Fun, game-based sessions kids genuinely love</li>
         <li><span class="ok">✔</span> From The Art of Living — trusted since 1981</li>
       </ul>
     </div>
     <div class="lead-card">
-      <h3>Book your free call 🎉</h3>
-      <p class="sub">30 seconds. We'll reach out on WhatsApp within a day.</p>
+      <h3>Sign Up! 🎉</h3>
+      <p class="sub">Call us to register, or leave your details below.</p>
       <form id="leadForm" onsubmit="return submitLead(event)">
         <div class="field"><label>Mom's name*</label><input required name="name" placeholder="e.g. Priya" /></div>
-        <div class="field"><label>WhatsApp number*</label><input required name="phone" type="tel" pattern="[0-9+ ]{8,}" placeholder="+91 98xxxxxxxx" /></div>
+        <div class="field"><label>Phone number*</label><input required name="phone" type="tel" pattern="[0-9+ ]{8,}" placeholder="+91 98xxxxxxxx" /></div>
         <div class="field"><label>Child's age*</label>
           <select required name="age">
             <option value="">Select age group</option>
@@ -555,9 +639,8 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
             <option>Teens (13–18 yrs)</option>
           </select>
         </div>
-        <div class="field"><label>Your area in Bangalore</label><input name="area" placeholder="e.g. Koramangala, Whitefield" /></div>
-        <button class="btn btn-pink" type="submit" style="font-size:1.05rem">Save My Kid's Seat →</button>
-        <p class="tiny">One call. No spam. Pinky promise. 🤙</p>
+        <button class="btn btn-pink" type="submit" style="font-size:1.05rem">Sign Up! →</button>
+        <p class="tiny">Or call <a href="tel:08067612339">080-6761-2339</a> to register directly.</p>
       </form>
     </div>
   </div>
@@ -576,21 +659,10 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
   </div>
 </footer>
 
-<!-- FOMO TOAST -->
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <span class="dot"></span><span id="toastText"></span>
-</div>
-
 <!-- STICKY MOBILE CTA -->
 <div class="sticky-cta">
-  <a class="btn btn-wa" href="https://wa.me/918067612339?text=Hi!%20I%20want%20a%20seat%20in%20the%20next%20Intuition%20batch%20in%20Bangalore" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="btn btn-pink" href="#enroll">Grab a Seat</a>
+  <a class="btn btn-pink" href="#enroll">Sign Up!</a>
 </div>
-
-<!-- FLOATING WHATSAPP -->
-<a class="wa-float" href="https://wa.me/918067612339?text=Hi!%20I%20want%20a%20seat%20in%20the%20next%20Intuition%20batch%20in%20Bangalore" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.599 5.317l-.999 3.648 3.9-1.023z"/></svg>
-</a>
 <script is:inline>
 // Countdown to upcoming Friday 6pm (registration "closes")
   (function(){
@@ -624,29 +696,9 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
     });
   });
 
-  // FOMO toasts: rotating recent-activity messages
-  (function(){
-    var msgs = [
-      "Ananya's mom from HSR Layout just enquired 🎉",
-      "2 seats booked from Whitefield in the last hour ⚡",
-      "Priya from Indiranagar booked a free call 📞",
-      "A mom from Koramangala just grabbed a Teens seat 🙌",
-      "Rhea's mom from JP Nagar joined the Juniors batch 💜",
-      "3 moms from Bellandur are viewing this page right now 👀"
-    ];
-    var toast = document.getElementById('toast'), txt = document.getElementById('toastText'), i = 0;
-    function show(){
-      txt.textContent = msgs[i % msgs.length]; i++;
-      toast.classList.add('show');
-      setTimeout(function(){ toast.classList.remove('show'); }, 4200);
-    }
-    setTimeout(show, 3500);
-    setInterval(show, 11000);
-  })();
-
   // Scroll reveal
   (function(){
-    var targets = document.querySelectorAll('.truth,.gcard,.stat,.fcard,.mq,.plan,.inside-list li,.pol,.sec-head');
+    var targets = document.querySelectorAll('.truth,.gcard,.stat,.spot,.story,.fest-strip,.mq,.plan,.inside-list li,.pol,.sec-head');
     targets.forEach(function(el,i){ el.classList.add('reveal'); el.style.transitionDelay = (i % 5) * 70 + 'ms'; });
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -654,16 +706,9 @@ const description = "Bangalore moms are already booking. The Art of Living Intui
     targets.forEach(function(el){ io.observe(el); });
   })();
 
-  // Lead form -> WhatsApp handoff
   function submitLead(e){
     e.preventDefault();
-    var f = e.target;
-    var msg = "Hi! I want to save a seat for my child in the Intuition Process.%0A"
-      + "Mom: " + encodeURIComponent(f.name.value) + "%0A"
-      + "Phone: " + encodeURIComponent(f.phone.value) + "%0A"
-      + "Child's age: " + encodeURIComponent(f.age.value) + "%0A"
-      + "Area: " + encodeURIComponent(f.area.value || "-");
-    window.open("https://wa.me/918067612339?text=" + msg, "_blank");
+    window.location.href = 'tel:08067612339';
     return false;
   }
 </script>
