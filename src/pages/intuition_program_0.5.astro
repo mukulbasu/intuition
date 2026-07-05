@@ -185,7 +185,8 @@ const ogImage = "/assets/kids-meditating.jpg";
 
   /* ---------- Program / schedule ---------- */
   .program{background:linear-gradient(180deg,#fff3e6,#fff8ef)}
-  .plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media(max-width:1000px){.plan-grid{grid-template-columns:repeat(2,1fr)}}
   .plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
   .plan .head{padding:22px 24px;background:var(--indigo);color:#fff}
   .plan .head h3{font-size:1.35rem;color:#fff}
@@ -338,6 +339,39 @@ const ogImage = "/assets/kids-meditating.jpg";
   </div>
 </section>
 
+<!-- SPECIAL BENEFITS -->
+<section class="benefits">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Special benefits</span>
+      <h2>Unlock your child's extraordinary potential</h2>
+      <p>Beyond focus and calm, the Intuition Process awakens deeper abilities that live within every child.</p>
+    </div>
+    <div class="ben-grid">
+      <div class="ben-card"><div class="emoji">🔓</div><h3>6th sense &amp; extrasensory abilities</h3><p>Access perception that goes beyond the usual five senses.</p></div>
+      <div class="ben-card"><div class="emoji">🧠</div><h3>Intuition, awareness &amp; foresight</h3><p>A sharper inner compass — sensing the right thing at the right time.</p></div>
+      <div class="ben-card"><div class="emoji">🎩</div><h3>Photographic memory</h3><p>Remember and recall with remarkable speed and clarity.</p></div>
+      <div class="ben-card"><div class="emoji">☝️</div><h3>Confidence, sharpness &amp; focus</h3><p>A calm, switched-on mind that's ready for anything.</p></div>
+      <div class="ben-card"><div class="emoji">😌</div><h3>Freedom from fear</h3><p>Removes the fear of the unknown and builds inner steadiness.</p></div>
+      <div class="ben-card"><div class="emoji">🎨</div><h3>Creativity &amp; intelligence</h3><p>Unlocks imagination, problem-solving and quicker thinking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">See it in action</span>
+      <h2>Watch the Intuition Process come alive</h2>
+      <p>A short glimpse of what children experience — and what they can do afterwards.</p>
+    </div>
+    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:18px;max-width:820px;margin:0 auto;box-shadow:0 24px 60px -24px rgba(0,0,0,.35)">
+      <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" src="https://www.youtube.com/embed/h_bq8gqWxyE" title="The Art of Living Intuition Process" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
 <!-- HOW IT WORKS -->
 <section class="how" id="how">
   <div class="wrap">
@@ -447,20 +481,33 @@ const ogImage = "/assets/kids-meditating.jpg";
             <tr><td>Parents join</td><td>Last 2 hrs of Week 1 &amp; last hour of Week 2</td></tr>
           </table>
         </div>
-        <div class="foot"><a class="btn btn-primary" style="width:100%" href="tel:08067612339">Sign Up! — Juniors</a></div>
+        <div class="foot"><a class="btn btn-primary" style="width:100%" href="https://www.artofliving.online/registration.php?event_id=1031513&ct_id=903&pkg_id=18502" target="_blank" rel="noopener">Sign Up! — Juniors (5–8)</a></div>
       </div>
       <div class="plan">
-        <div class="head"><h3>Kids &amp; Teens</h3><small>Age 8+ to 18 years · 17-day program</small></div>
+        <div class="head"><h3>Kids</h3><small>Age 8+ to 13 years · 17-day program</small></div>
         <div class="body">
           <table>
             <tr><td>Week 1: Fri–Sun</td><td>In-person · 2 hrs/day</td></tr>
-            <tr><td>Week 1: Mon–Thu</td><td>Online · 15 mins (Kids) / 30 mins (Teens)</td></tr>
+            <tr><td>Week 1: Mon–Thu</td><td>Online (Zoom) · 15 mins/day</td></tr>
             <tr><td>Week 2: Fri–Sun</td><td>In-person · 2 hrs/day</td></tr>
             <tr><td>Week 2: Mon–Sat</td><td>Online (Zoom) · 30 mins/day</td></tr>
             <tr><td>Week 3: Sun</td><td>In-person · 2 hrs/day</td></tr>
           </table>
         </div>
-        <div class="foot"><a class="btn btn-primary" style="width:100%" href="tel:08067612339">Sign Up! — Kids &amp; Teens</a></div>
+        <div class="foot"><a class="btn btn-primary" style="width:100%" href="https://www.artofliving.online/registration.php?event_id=929643&ct_id=881&pkg_id=7517" target="_blank" rel="noopener">Sign Up! — Kids (8–13)</a></div>
+      </div>
+      <div class="plan">
+        <div class="head"><h3>Teens</h3><small>Age 13+ to 18 years · 17-day program</small></div>
+        <div class="body">
+          <table>
+            <tr><td>Week 1: Fri–Sun</td><td>In-person · 2 hrs/day</td></tr>
+            <tr><td>Week 1: Mon–Thu</td><td>Online (Zoom) · 30 mins/day</td></tr>
+            <tr><td>Week 2: Fri–Sun</td><td>In-person · 2 hrs/day</td></tr>
+            <tr><td>Week 2: Mon–Sat</td><td>Online (Zoom) · 30 mins/day</td></tr>
+            <tr><td>Week 3: Sun</td><td>In-person · 2 hrs/day</td></tr>
+          </table>
+        </div>
+        <div class="foot"><a class="btn btn-primary" style="width:100%" href="https://www.artofliving.online/registration.php?event_id=1031618&ct_id=882&pkg_id=18512" target="_blank" rel="noopener">Sign Up! — Teens (13–18)</a></div>
       </div>
     </div>
   </div>
