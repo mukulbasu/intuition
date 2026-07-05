@@ -1,0 +1,68 @@
+---
+const pages = [
+  {
+    href: '/intuition_program_0',
+    title: 'Funky FOMO version',
+    desc: 'Loud, sticker-style landing page with urgency cues for urban Bangalore moms.',
+    badge: 'v0',
+  },
+  {
+    href: '/intuition_program_0.5',
+    title: 'Warm trustworthy version',
+    desc: 'Calmer, parent-friendly landing page with research stats and clear batch info.',
+    badge: 'v0.5',
+  },
+  {
+    href: '/flyer-funky',
+    title: 'Funky WhatsApp flyer',
+    desc: '1080×1350 export-ready flyer for WhatsApp sharing.',
+    badge: 'flyer',
+  },
+  {
+    href: '/flyer-warm',
+    title: 'Warm WhatsApp flyer',
+    desc: '1080×1350 export-ready flyer for parent groups.',
+    badge: 'flyer',
+  },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intuition Process · Bangalore</title>
+  <style>
+    :root { --ink:#1c2233; --cream:#fff8ef; --orange:#f36f21; --line:#eadfce; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, sans-serif; background:var(--cream); color:var(--ink); min-height:100vh; padding:48px 24px; }
+    .wrap { max-width:720px; margin:0 auto; }
+    h1 { font-size:2rem; margin-bottom:8px; }
+    p.lead { color:#596071; margin-bottom:32px; }
+    .grid { display:grid; gap:16px; }
+    a.card {
+      display:block; background:#fff; border:1px solid var(--line); border-radius:16px;
+      padding:24px; text-decoration:none; color:inherit; transition:transform .15s, box-shadow .15s;
+    }
+    a.card:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(0,0,0,.08); }
+    .badge { display:inline-block; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; background:#fff0e3; color:var(--orange); padding:4px 10px; border-radius:999px; margin-bottom:8px; }
+    .card h2 { font-size:1.15rem; margin-bottom:6px; }
+    .card p { font-size:.95rem; color:#596071; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Intuition Process · Bangalore</h1>
+    <p class="lead">Landing pages and WhatsApp flyers for The Art of Living Intuition Process.</p>
+    <div class="grid">
+      {pages.map((page) => (
+        <a class="card" href={page.href}>
+          <span class="badge">{page.badge}</span>
+          <h2>{page.title}</h2>
+          <p>{page.desc}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</body>
+</html>
